@@ -1,9 +1,9 @@
 name: build & make test
 
 on:
-  pull_request:
+  pull_request: null
   # push:
-  workflow_dispatch:
+  workflow_dispatch: null
   schedule:
     # Prime the caches every Monday
     - cron: 0 1 * * MON
@@ -12,7 +12,8 @@ permissions: read-all
 
 # Copy-pasted from https://stackoverflow.com/questions/66335225/how-to-cancel-previous-runs-in-the-pr-when-you-push-new-commitsupdate-the-curre
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,7 +33,7 @@ jobs:
 
     name: Make test on ${{ matrix.cfg.job-name }}
 
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
 
     env:
       DUNE_CACHE: 'enabled-except-user-rules'
